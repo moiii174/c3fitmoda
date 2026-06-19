@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C3FIT — Nueva Colección ETERNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+
+<style>
+  /* ── TOKENS ─────────────────────────────────────────── */
+  :root {
+    --sage:       #b5b87a;   /* fondo portada gradient top */
+    --sage-dark:  #7a7a4a;
+    --gold-warm:  #d4c17a;   /* gradient bottom portada */
+    --cream:      #f5f0e8;   /* fondo principal */
+    --brown:      #6b3a2a;   /* color texto principal marrón */
+    --brown-mid:  #8b4e30;
+    --brown-lt:   #c4956a;
+    --olive:      #4a5c3a;   /* verde botón logo */
+    --white:      #ffffff;
+    --gray-lt:    #f0ede6;
+    --gray:       #9a9080;
+    --black:      #1a1510;
+
+    --font-disp:  'Cormorant Garamond', serif;
+    --font-body:  'Montserrat', sans-serif;
+
+    --r-sm: 4px;
+    --r-md: 8px;
+    --r-lg: 20px;
+    --shadow: 0 4px 24px rgba(60,30,10,.10);
+    --shadow-hov: 0 12px 40px rgba(60,30,10,.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ─────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--gray-lt); }
+  ::-webkit-scrollbar-thumb { background: var(--brown-lt); border-radius: 3px; }
+
+  /* ── NAV ────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(16px, 4vw, 60px);
+    height: 64px;
+    background: rgba(245,240,232,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(107,58,42,.12);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(60,30,10,.12); }
+
+  .nav-logo {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: .25em;
+    color: var(--brown);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--olive); }
+
+  .nav-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+  .nav-links a {
+    font-size: .75rem; font-weight: 500; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--brown); text-decoration: none;
+    position: relative; padding-bottom: 2px;
+    transition: color .2s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px; background: var(--brown-mid);
+    transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--brown-mid); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--brown); color: var(--white) !important;
+    padding: 7px 18px; border-radius: 30px;
+    font-size: .72rem !important; letter-spacing: .1em;
+    transition: background .2s, transform .15s !important;
+  }
+  .nav-cta:hover { background: var(--brown-mid) !important; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  /* hamburger */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px; background: none; border: none;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--brown); border-radius: 2px;
+    transition: all .3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: rgba(245,240,232,.98); backdrop-filter: blur(16px);
+    z-index: 99; flex-direction: column; padding: 24px 32px;
+    gap: 20px; border-bottom: 1px solid rgba(107,58,42,.1);
+    transform: translateY(-20px); opacity: 0;
+    transition: all .3s;
+  }
+  .mobile-menu.open {
+    display: flex; transform: translateY(0); opacity: 1;
+  }
+  .mobile-menu a {
+    font-size: .85rem; font-weight: 500; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--brown); text-decoration: none;
+    padding: 6px 0; border-bottom: 1px solid rgba(107,58,42,.08);
+  }
+
+  /* ── HERO ───────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #b5bb7e 0%, #c4bf7a 35%, #d4c87a 65%, #cec275 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 100px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: '✦';
+    position: absolute; bottom: 30px; left: 8%;
+    font-size: 1.2rem; color: rgba(107,58,42,.35);
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '✦';
+    position: absolute; bottom: 30px; right: 8%;
+    font-size: 1.2rem; color: rgba(107,58,42,.35);
+    animation: twinkle 3s ease-in-out infinite .8s;
+  }
+
+  @keyframes twinkle {
+    0%,100% { opacity: .35; transform: scale(1); }
+    50% { opacity: .9; transform: scale(1.3); }
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: .72rem; font-weight: 500; letter-spacing: .3em;
+    text-transform: uppercase; color: rgba(107,58,42,.75);
+    margin-bottom: 8px;
+    animation: fadeUp .8s ease both;
+  }
+
+  .hero-logo {
+    font-family: var(--font-body);
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 700; letter-spacing: .18em;
+    color: rgba(107,58,42,.72);
+    line-height: 1; margin-bottom: 28px;
+    animation: fadeUp .8s .12s ease both;
+  }
+  .hero-logo .c3 { color: rgba(107,58,42,.9); }
+
+  .hero-script {
+    font-family: var(--font-disp);
+    font-style: italic;
+    font-size: clamp(3rem, 9vw, 7rem);
+    color: var(--brown);
+    line-height: 1.1; margin-bottom: -10px;
+    animation: fadeUp .8s .24s ease both;
+  }
+
+  .hero-title {
+    font-family: var(--font-body);
+    font-size: clamp(2.2rem, 7vw, 5.5rem);
+    font-weight: 700; letter-spacing: .25em;
+    text-transform: uppercase; color: var(--brown);
+    animation: fadeUp .8s .32s ease both;
+  }
+
+  .hero-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 20px auto; width: fit-content;
+    animation: fadeUp .8s .4s ease both;
+  }
+  .hero-divider::before, .hero-divider::after {
+    content: ''; display: block; width: 60px; height: 1px;
+    background: rgba(107,58,42,.4);
+  }
+  .hero-divider span { color: var(--brown); font-size: .8rem; }
+
+  .hero-sub {
+    font-size: clamp(.78rem, 2vw, .9rem); letter-spacing: .25em;
+    text-transform: uppercase; font-weight: 500;
+    color: rgba(107,58,42,.7);
+    animation: fadeUp .8s .48s ease both;
+  }
+  .hero-sub strong { color: var(--brown); font-weight: 700; }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 36px;
+    background: var(--brown); color: var(--white);
+    padding: 14px 36px; border-radius: 40px;
+    font-size: .78rem; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background .2s, transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(107,58,42,.3);
+    animation: fadeUp .8s .56s ease both;
+  }
+  .hero-cta:hover {
+    background: var(--brown-mid); transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(107,58,42,.4);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── BRAND STRIP ───────────────────────────────────── */
+  .strip {
+    background: var(--brown); color: var(--cream);
+    padding: 14px 0; overflow: hidden; position: relative;
+  }
+  .strip-inner {
+    display: flex; gap: 60px; width: max-content;
+    animation: marquee 22s linear infinite;
+    font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
+    font-weight: 500; white-space: nowrap;
+  }
+  .strip-inner span { opacity: .8; }
+  .strip-inner .dot { opacity: .4; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECCIÓN INTRO ─────────────────────────────────── */
+  .intro {
+    max-width: 680px; margin: 80px auto 40px;
+    text-align: center; padding: 0 24px;
+  }
+  .intro .script {
+    font-family: var(--font-disp); font-style: italic;
+    font-size: clamp(2rem, 5vw, 3.2rem); color: var(--brown);
+    margin-bottom: 6px;
+  }
+  .intro .title-sm {
+    font-size: clamp(1.1rem, 3vw, 1.6rem); font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--brown);
+    margin-bottom: 20px;
+  }
+  .intro p {
+    font-size: .88rem; line-height: 1.85; color: var(--gray);
+    font-weight: 400;
+  }
+  .intro .tagline {
+    margin-top: 24px;
+    font-size: .72rem; letter-spacing: .3em; text-transform: uppercase;
+    font-weight: 600; color: var(--brown-lt);
+  }
+
+  /* ── FILTER BAR ────────────────────────────────────── */
+  .filter-bar {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; flex-wrap: wrap;
+    padding: 8px 24px 32px;
+    max-width: 800px; margin: 0 auto;
+  }
+  .filter-btn {
+    padding: 8px 20px;
+    border: 1.5px solid rgba(107,58,42,.25);
+    background: transparent; color: var(--brown);
+    border-radius: 30px; font-family: var(--font-body);
+    font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; cursor: pointer;
+    transition: all .2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--brown); color: var(--white);
+    border-color: var(--brown);
+  }
+
+  /* ── PRODUCTS GRID ─────────────────────────────────── */
+  .section-label {
+    max-width: 1200px; margin: 0 auto 24px;
+    padding: 0 clamp(16px, 4vw, 60px);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label .script-sm {
+    font-family: var(--font-disp); font-style: italic;
+    font-size: 1.4rem; color: var(--brown);
+  }
+  .section-label .badge {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--olive); display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .section-label .badge svg { width: 22px; height: 22px; fill: none; stroke: white; stroke-width: 1.8; }
+  .section-label .line { flex: 1; height: 1px; background: rgba(107,58,42,.15); }
+  .section-label .cat-name {
+    font-size: clamp(.9rem, 2.5vw, 1.2rem); font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--brown);
+  }
+
+  .products {
+    max-width: 1200px; margin: 0 auto 64px;
+    padding: 0 clamp(16px, 4vw, 60px);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 28px;
+  }
+
+  /* ── CARD ─────────────────────────────────────────── */
+  .card {
+    background: var(--white); border-radius: var(--r-lg);
+    overflow: hidden; box-shadow: var(--shadow);
+    transition: transform .3s, box-shadow .3s;
+    display: flex; flex-direction: column;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .5s ease, transform .5s ease, box-shadow .3s;
+  }
+  .card.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .card:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: var(--shadow-hov);
+  }
+
+  .card-img {
+    width: 100%; aspect-ratio: 3/4; overflow: hidden;
+    background: var(--gray-lt); position: relative;
+  }
+  .card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s ease;
+    display: block;
+  }
+  .card:hover .card-img img { transform: scale(1.05); }
+
+  .card-badge-cat {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(245,240,232,.9); backdrop-filter: blur(6px);
+    font-size: .62rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--brown);
+    padding: 4px 10px; border-radius: 20px;
+  }
+
+  .card-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px; color: var(--gray);
+  }
+  .card-img-placeholder svg { width: 40px; height: 40px; opacity: .4; }
+  .card-img-placeholder span { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+
+  .card-body {
+    padding: 18px 20px 20px;
+    display: flex; flex-direction: column; gap: 8px;
+    flex: 1;
+  }
+
+  .card-name {
+    font-family: var(--font-disp);
+    font-size: 1.15rem; font-weight: 600; color: var(--brown);
+  }
+
+  .card-desc {
+    font-size: .78rem; line-height: 1.7; color: var(--gray);
+    font-style: italic; flex: 1;
+  }
+
+  .card-meta {
+    display: flex; flex-direction: column; gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(107,58,42,.1);
+  }
+
+  .card-size {
+    font-size: .68rem; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--gray);
+    font-weight: 500;
+  }
+  .card-size strong { color: var(--brown-lt); }
+
+  .card-colors { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .card-colors span {
+    font-size: .68rem; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--gray); font-weight: 500;
+  }
+  .dot-color {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 1.5px solid rgba(107,58,42,.2);
+    cursor: pointer; transition: transform .15s;
+  }
+  .dot-color:hover { transform: scale(1.2); }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 14px;
+  }
+
+  .price-tag {
+    display: flex; align-items: baseline; gap: 4px;
+  }
+  .price-currency { font-size: .75rem; font-weight: 700; color: var(--brown-lt); }
+  .price-amount { font-size: 1.5rem; font-weight: 700; color: var(--brown); line-height: 1; }
+
+  .btn-add {
+    background: var(--brown); color: var(--white);
+    border: none; border-radius: 30px;
+    padding: 10px 20px; font-family: var(--font-body);
+    font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; cursor: pointer;
+    transition: background .2s, transform .15s;
+    white-space: nowrap;
+  }
+  .btn-add:hover { background: var(--brown-mid); transform: scale(1.03); }
+  .btn-add:active { transform: scale(.97); }
+
+  /* ── CALENTADORAS (single item) ────────────────────── */
+  .single-product {
+    max-width: 520px; margin: 0 auto 80px;
+    padding: 0 clamp(16px, 4vw, 60px);
+  }
+  .single-product .card { flex-direction: row; border-radius: var(--r-lg); }
+  .single-product .card-img { width: 200px; flex-shrink: 0; aspect-ratio: unset; min-height: 220px; }
+  @media (max-width: 500px) {
+    .single-product .card { flex-direction: column; }
+    .single-product .card-img { width: 100%; aspect-ratio: 3/2; min-height: unset; }
+  }
+
+  /* ── INFO COMPRA ───────────────────────────────────── */
+  .info-section {
+    background: var(--brown); color: var(--cream);
+    padding: 64px clamp(16px, 4vw, 60px);
+    text-align: center;
+  }
+  .info-section h2 {
+    font-family: var(--font-body); font-size: clamp(1rem, 3vw, 1.4rem);
+    font-weight: 700; letter-spacing: .25em; text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px; max-width: 900px; margin: 0 auto 40px;
+  }
+  .info-box {
+    background: rgba(255,255,255,.08); border-radius: var(--r-md);
+    padding: 24px 20px; border: 1px solid rgba(255,255,255,.12);
+  }
+  .info-box h3 {
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 12px; color: var(--gold-warm);
+  }
+  .info-box p, .info-box ul {
+    font-size: .82rem; line-height: 1.7; opacity: .85;
+  }
+  .info-box ul { list-style: none; }
+  .info-box ul li { padding: 4px 0; }
+  .info-box ul li::before { content: '✦ '; color: var(--gold-warm); font-size: .6rem; }
+
+  /* ── CONTACT ───────────────────────────────────────── */
+  .contact-bar {
+    background: var(--cream); text-align: center;
+    padding: 48px 24px;
+    border-top: 1px solid rgba(107,58,42,.1);
+  }
+  .contact-bar .script {
+    font-family: var(--font-disp); font-style: italic;
+    font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--brown);
+    margin-bottom: 6px;
+  }
+  .contact-bar p {
+    font-size: .8rem; color: var(--gray); margin-bottom: 20px;
+    line-height: 1.7;
+  }
+  .contact-links {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px; border-radius: 30px;
+    border: 1.5px solid var(--brown); color: var(--brown);
+    text-decoration: none; font-size: .75rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    transition: all .2s;
+  }
+  .contact-link:hover {
+    background: var(--brown); color: var(--white);
+  }
+  .contact-link svg { width: 16px; height: 16px; }
+
+  /* ── FOOTER ────────────────────────────────────────── */
+  footer {
+    background: linear-gradient(160deg, #b5bb7e 0%, #cec275 100%);
+    text-align: center; padding: 40px 24px 30px;
+  }
+  footer .foot-logo {
+    font-family: var(--font-body); font-size: 1.6rem; font-weight: 700;
+    letter-spacing: .2em; color: rgba(107,58,42,.8);
+    margin-bottom: 8px;
+  }
+  footer .foot-tag {
+    font-size: .72rem; letter-spacing: .3em; text-transform: uppercase;
+    color: rgba(107,58,42,.55); margin-bottom: 20px;
+  }
+  footer .foot-legal {
+    font-size: .68rem; color: rgba(107,58,42,.5); letter-spacing: .05em;
+  }
+
+  /* ── TOAST ─────────────────────────────────────────── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: var(--brown); color: var(--white);
+    padding: 12px 22px; border-radius: 40px;
+    font-size: .8rem; font-weight: 600; letter-spacing: .06em;
+    box-shadow: 0 6px 24px rgba(60,30,10,.3);
+    transform: translateY(80px); opacity: 0;
+    transition: all .35s cubic-bezier(.34,1.56,.64,1);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── CART BUTTON (floating) ─────────────────────────── */
+  .cart-fab {
+    position: fixed; bottom: 24px; left: 24px; z-index: 200;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--brown); color: var(--white);
+    border: none; cursor: pointer;
+    display: grid; place-items: center;
+    box-shadow: 0 6px 24px rgba(60,30,10,.35);
+    transition: transform .2s, background .2s;
+  }
+  .cart-fab:hover { transform: scale(1.08); background: var(--brown-mid); }
+  .cart-fab svg { width: 24px; height: 24px; }
+  .cart-count {
+    position: absolute; top: -4px; right: -4px;
+    background: var(--olive); color: var(--white);
+    width: 22px; height: 22px; border-radius: 50%;
+    font-size: .68rem; font-weight: 700;
+    display: grid; place-items: center;
+    border: 2px solid var(--cream);
+    transform: scale(0); transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .cart-count.show { transform: scale(1); }
+
+  /* ── CART NAV ICON ───────────────────────────────────── */
+  .nav-cart-btn {
+    position: relative; background: none; border: none; cursor: pointer;
+    display: flex; align-items: center; padding: 6px;
+  }
+  .nav-cart-btn svg { width: 21px; height: 21px; stroke: var(--brown); }
+  .nav-cart-badge {
+    position: absolute; top: -2px; right: -2px;
+    background: var(--olive); color: var(--white);
+    width: 16px; height: 16px; border-radius: 50%;
+    font-size: .58rem; font-weight: 700;
+    display: grid; place-items: center;
+    transform: scale(0); transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .nav-cart-badge.show { transform: scale(1); }
+
+  /* ── CART PANEL ─────────────────────────────────────── */
+  .cart-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(26,21,16,.45); backdrop-filter: blur(2px);
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: auto; }
+
+  .cart-panel {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 301;
+    width: min(420px, 100vw);
+    background: var(--cream);
+    display: flex; flex-direction: column;
+    transform: translateX(100%);
+    transition: transform .4s cubic-bezier(.32,.72,0,1);
+    box-shadow: -10px 0 40px rgba(0,0,0,.2);
+  }
+  .cart-panel.open { transform: translateX(0); }
+
+  .cart-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 24px; border-bottom: 1px solid rgba(107,58,42,.12);
+    flex-shrink: 0;
+  }
+  .cart-head h2 {
+    font-family: var(--font-disp); font-style: italic; font-weight: 600;
+    font-size: 1.6rem; color: var(--brown);
+  }
+  .cart-close {
+    background: none; border: none; cursor: pointer;
+    width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--brown); transition: background .2s;
+  }
+  .cart-close:hover { background: rgba(107,58,42,.1); }
+  .cart-close svg { width: 18px; height: 18px; }
+
+  .cart-items {
+    flex: 1; overflow-y: auto; padding: 8px 24px;
+  }
+
+  .cart-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 100%; text-align: center; gap: 14px; color: var(--gray);
+    padding: 40px 20px;
+  }
+  .cart-empty svg { width: 56px; height: 56px; opacity: .3; }
+  .cart-empty p { font-size: .85rem; line-height: 1.6; }
+  .cart-empty .script { font-family: var(--font-disp); font-style: italic; font-size: 1.6rem; color: var(--brown-lt); }
+
+  .cart-item {
+    display: flex; gap: 14px; padding: 16px 0;
+    border-bottom: 1px solid rgba(107,58,42,.08);
+    animation: itemIn .3s ease both;
+  }
+  @keyframes itemIn {
+    from { opacity: 0; transform: translateX(16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .cart-item-thumb {
+    width: 60px; height: 60px; border-radius: var(--r-sm);
+    background: var(--gray-lt); flex-shrink: 0;
+    display: grid; place-items: center; color: var(--brown-lt);
+  }
+  .cart-item-thumb svg { width: 26px; height: 26px; }
+
+  .cart-item-info { flex: 1; min-width: 0; }
+  .cart-item-name {
+    font-family: var(--font-disp); font-weight: 600; font-size: 1rem;
+    color: var(--brown); margin-bottom: 2px;
+  }
+  .cart-item-price { font-size: .76rem; color: var(--gray); font-weight: 500; }
+
+  .cart-item-controls {
+    display: flex; align-items: center; gap: 10px; margin-top: 8px;
+  }
+  .qty-btn {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 1.5px solid rgba(107,58,42,.3); background: var(--white);
+    color: var(--brown); cursor: pointer; font-size: .9rem; font-weight: 700;
+    display: grid; place-items: center; line-height: 1;
+    transition: background .15s, transform .15s;
+  }
+  .qty-btn:hover { background: var(--brown); color: var(--white); }
+  .qty-btn:active { transform: scale(.9); }
+  .qty-val { font-size: .82rem; font-weight: 700; color: var(--brown); min-width: 16px; text-align: center; }
+
+  .cart-item-remove {
+    margin-left: auto; background: none; border: none; cursor: pointer;
+    color: var(--gray); font-size: .68rem; letter-spacing: .05em;
+    text-transform: uppercase; text-decoration: underline;
+    transition: color .15s;
+  }
+  .cart-item-remove:hover { color: var(--brown); }
+
+  .cart-item-subtotal {
+    font-size: .92rem; font-weight: 700; color: var(--brown);
+    flex-shrink: 0; align-self: flex-start; white-space: nowrap;
+  }
+
+  .cart-footer {
+    flex-shrink: 0; padding: 20px 24px 26px;
+    border-top: 1px solid rgba(107,58,42,.12);
+    background: var(--cream);
+  }
+  .cart-totals {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .cart-totals .label {
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    font-weight: 600; color: var(--gray);
+  }
+  .cart-totals .amount {
+    font-size: 1.8rem; font-weight: 700; color: var(--brown);
+  }
+  .cart-totals .amount .cur { font-size: 1rem; color: var(--brown-lt); margin-right: 2px; }
+
+  .cart-note {
+    font-size: .7rem; color: var(--gray); margin-bottom: 14px; line-height: 1.6;
+    text-align: center;
+  }
+
+  .btn-checkout {
+    width: 100%; background: var(--brown); color: var(--white);
+    border: none; border-radius: 40px; padding: 15px;
+    font-family: var(--font-body); font-size: .82rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background .2s, transform .2s;
+  }
+  .btn-checkout:hover { background: var(--brown-mid); transform: translateY(-2px); }
+  .btn-checkout:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+  .btn-checkout svg { width: 17px; height: 17px; }
+
+  .btn-clear {
+    width: 100%; background: none; border: none; cursor: pointer;
+    color: var(--gray); font-size: .68rem; letter-spacing: .08em;
+    text-transform: uppercase; text-decoration: underline;
+    margin-top: 12px; text-align: center;
+  }
+  .btn-clear:hover { color: var(--brown); }
+
+  @media (max-width: 480px) {
+    .cart-panel { width: 100vw; }
+  }
+
+  /* ── MAP SECTION ─────────────────────────────────────── */
+  .map-section {
+    max-width: 1100px; margin: 0 auto 0;
+    padding: 0 clamp(16px, 4vw, 60px) 56px;
+  }
+  .map-wrap {
+    position: relative; border-radius: var(--r-lg); overflow: hidden;
+    box-shadow: var(--shadow); border: 1px solid rgba(107,58,42,.1);
+    aspect-ratio: 16/7; min-height: 260px;
+  }
+  .map-wrap iframe {
+    width: 100%; height: 100%; border: 0; display: block;
+    filter: sepia(8%) saturate(85%);
+  }
+  .map-overlay-card {
+    position: absolute; bottom: 16px; left: 16px; right: 16px;
+    max-width: 340px;
+    background: rgba(245,240,232,.96); backdrop-filter: blur(8px);
+    border-radius: var(--r-md); padding: 16px 18px;
+    box-shadow: 0 6px 24px rgba(60,30,10,.18);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .map-overlay-card .map-title {
+    font-family: var(--font-disp); font-weight: 600; font-size: 1.05rem;
+    color: var(--brown);
+  }
+  .map-overlay-card .map-addr {
+    font-size: .76rem; color: var(--gray); line-height: 1.5;
+  }
+  .map-overlay-card .map-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .7rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--brown); text-decoration: none;
+    margin-top: 4px;
+  }
+  .map-overlay-card .map-link svg { width: 13px; height: 13px; }
+  .map-overlay-card .map-link:hover { color: var(--brown-mid); }
+
+  @media (max-width: 560px) {
+    .map-overlay-card { position: static; max-width: 100%; margin-top: 12px; box-shadow: none; border: 1px solid rgba(107,58,42,.12); }
+    .map-wrap { aspect-ratio: 4/3; }
+  }
+
+  /* ── HIDDEN CATEGORY ─────────────────────────────────*/
+  .cat-section { display: block; }
+  .cat-section.hidden { display: none; }
+
+  /* ── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-cart-btn#navCartBtnMobile { display: flex !important; }
+    nav { gap: 4px; }
+  }
+  @media (max-width: 480px) {
+    .products { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card-body { padding: 12px 14px 14px; }
+    .card-name { font-size: .95rem; }
+    .card-desc { display: none; }
+    .card-size, .card-colors { display: none; }
+  }
+
+  @media (min-width: 1600px) {
+    .products { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ── TV / Large screen ──────────────────────────────── */
+  @media (min-width: 2000px) {
+    nav { height: 80px; }
+    .nav-logo { font-size: 1.7rem; }
+    .nav-links a { font-size: .9rem; }
+    .products { grid-template-columns: repeat(5, 1fr); }
+    .card-name { font-size: 1.35rem; }
+    .price-amount { font-size: 1.8rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .strip-inner { animation: none; }
+    * { transition-duration: 0s !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#"><span>C</span>3FIT</a>
+  <ul class="nav-links">
+    <li><a href="#coleccion">Colección</a></li>
+    <li><a href="#cortos">Enterizos</a></li>
+    <li><a href="#sets">Sets</a></li>
+    <li><a href="#info">Compra</a></li>
+    <li><a href="https://wa.me/50230306317" class="nav-cta">Pedir ahora</a></li>
+    <li>
+      <button class="nav-cart-btn" id="navCartBtn" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="nav-cart-badge" id="navCartBadge">0</span>
+      </button>
+    </li>
+  </ul>
+  <div style="display:flex; align-items:center; gap:4px;">
+    <button class="nav-cart-btn" id="navCartBtnMobile" aria-label="Carrito" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="nav-cart-badge" id="navCartBadgeMobile">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#coleccion" onclick="closeMobile()">Colección</a>
+  <a href="#cortos" onclick="closeMobile()">Enterizos Cortos</a>
+  <a href="#sets" onclick="closeMobile()">Sets</a>
+  <a href="#largos" onclick="closeMobile()">Enterizos Largos</a>
+  <a href="#info" onclick="closeMobile()">Información de Compra</a>
+  <a href="https://wa.me/50230306317" style="color:var(--olive);font-weight:700;">📱 Pedir por WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Catálogo · Collection 01</p>
+  <div class="hero-logo"><span class="c3">C</span>3FIT</div>
+  <div class="hero-script">Nueva</div>
+  <div class="hero-title">Colección</div>
+  <div class="hero-divider"><span>✦</span></div>
+  <p class="hero-sub"><strong>ETERNA</strong> &nbsp;·&nbsp; Seamless · Talla Única</p>
+  <a href="#coleccion" class="hero-cta">Ver Colección ↓</a>
+</section>
+
+<!-- MARQUEE -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-inner">
+    <span>CEFIT · ETERNA COLLECTION</span><span class="dot">✦</span>
+    <span>SEAMLESS TECHNOLOGY</span><span class="dot">✦</span>
+    <span>TALLA ÚNICA 6–10</span><span class="dot">✦</span>
+    <span>ENVÍO A TODA GUATEMALA</span><span class="dot">✦</span>
+    <span>WELCOME TO YOUR STRONGEST ERA</span><span class="dot">✦</span>
+    <span>CEFIT · ETERNA COLLECTION</span><span class="dot">✦</span>
+    <span>SEAMLESS TECHNOLOGY</span><span class="dot">✦</span>
+    <span>TALLA ÚNICA 6–10</span><span class="dot">✦</span>
+    <span>ENVÍO A TODA GUATEMALA</span><span class="dot">✦</span>
+    <span>WELCOME TO YOUR STRONGEST ERA</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro" id="coleccion">
+  <div class="script">Primera colección</div>
+  <div class="title-sm">Eterna</div>
+  <p>Inspirada en el País de la <strong>Eterna Primavera</strong>. Diseñada para mujeres que entrenan, crecen y evolucionan cada día. Elaboradas con tecnología seamless sin costuras visibles, con ajuste perfecto al cuerpo.</p>
+  <p class="tagline">Welcome to your Strongest Era</p>
+</section>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <button class="filter-btn active" data-cat="all">Todo</button>
+  <button class="filter-btn" data-cat="enterizo-corto">Enterizos Cortos</button>
+  <button class="filter-btn" data-cat="enterizo-largo">Enterizos Largos</button>
+  <button class="filter-btn" data-cat="set-corto">Sets Cortos</button>
+  <button class="filter-btn" data-cat="set-largo">Sets Largos</button>
+  <button class="filter-btn" data-cat="medias">Medias</button>
+</div>
+
+<!-- ═══ ENTERIZOS CORTOS ═══ -->
+<div class="cat-section" id="sec-enterizo-corto" data-cat="enterizo-corto">
+  <div class="section-label" id="cortos">
+    <div class="script-sm">Sección</div>
+    <div class="badge">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8" stroke-linecap="round"/></svg>
+    </div>
+    <div class="line"></div>
+    <div class="cat-name">Enterizos Cortos</div>
+  </div>
+  <div class="products">
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Enterizo Corto Bali</span>
+        </div>
+        <span class="card-badge-cat">Enterizo Corto</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Enterizo Corto Bali</div>
+        <div class="card-desc">Silueta ajustada, espalda abierta y manga corta. Diseño femenino y favorecedor para un look moderno y versátil.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+          <div class="card-colors">
+            <span>Color:</span>
+            <div class="dot-color" style="background:#6b3a2a" title="Marrón"></div>
+            <div class="dot-color" style="background:#f5f0e8;border-color:#ccc" title="Crema"></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">377</span></div>
+          <button class="btn-add" onclick="addToCart('Enterizo Corto Bali', 377)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Vestido Short Calma</span>
+        </div>
+        <span class="card-badge-cat">Enterizo Corto</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Vestido Short Calma</div>
+        <div class="card-desc">Falda short con tirantes finos regulables. Tela acanalada seamless con compresión suave que moldea el cuerpo.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+          <div class="card-colors">
+            <span>Color:</span>
+            <div class="dot-color" style="background:#7a3a5c" title="Morado"></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">377</span></div>
+          <button class="btn-add" onclick="addToCart('Vestido Short Calma', 377)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Enterizo Corto Aura</span>
+        </div>
+        <span class="card-badge-cat">Enterizo Corto</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Enterizo Corto Aura</div>
+        <div class="card-desc">Tiras ajustables, espalda en V y push up para realzar el glúteo. Elasticidad superior para movimientos sin restricciones.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+          <div class="card-colors">
+            <span>Color:</span>
+            <div class="dot-color" style="background:#c4956a" title="Camel"></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">377</span></div>
+          <button class="btn-add" onclick="addToCart('Enterizo Corto Aura', 377)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Enterizo Corto Deluxe</span>
+        </div>
+        <span class="card-badge-cat">Enterizo Corto</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Enterizo Corto Deluxe</div>
+        <div class="card-desc">Push up, cuello alto, manga larga con abertura para pulgar y zíper frontal. Silueta sofisticada y versátil.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+          <div class="card-colors">
+            <span>Color:</span>
+            <div class="dot-color" style="background:#d4d4d0" title="Gris claro"></div>
+            <div class="dot-color" style="background:#3a6b5c" title="Verde"></div>
+            <div class="dot-color" style="background:#1a4a8a" title="Azul"></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">387</span></div>
+          <button class="btn-add" onclick="addToCart('Enterizo Corto Deluxe', 387)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ SET CORTOS ═══ -->
+<div class="cat-section" id="sec-set-corto" data-cat="set-corto">
+  <div class="section-label" id="sets">
+    <div class="script-sm">Sección</div>
+    <div class="badge">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+    </div>
+    <div class="line"></div>
+    <div class="cat-name">Sets Cortos</div>
+  </div>
+  <div class="products">
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Set Corto Active</span>
+        </div>
+        <span class="card-badge-cat">Set Corto</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Set Corto Active</div>
+        <div class="card-desc">Top y short con push up en textura acanalada. Estética moderna con funcionalidad deportiva superior y ajuste ergonómico.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">377</span></div>
+          <button class="btn-add" onclick="addToCart('Set Corto Active', 377)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ ENTERIZOS LARGOS ═══ -->
+<div class="cat-section" id="sec-enterizo-largo" data-cat="enterizo-largo">
+  <div class="section-label" id="largos">
+    <div class="script-sm">Sección</div>
+    <div class="badge">
+      <svg viewBox="0 0 24 24"><path d="M12 2v20M7 6l5-4 5 4M7 18l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="line"></div>
+    <div class="cat-name">Enterizos Largos</div>
+  </div>
+  <div class="products">
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Enterizo Largo Serena</span>
+        </div>
+        <span class="card-badge-cat">Enterizo Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Enterizo Largo Serena</div>
+        <div class="card-desc">Silueta ajustada con espalda abierta, manga corta y push up. Diseño moderno y versátil que realza la figura.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">413</span></div>
+          <button class="btn-add" onclick="addToCart('Enterizo Largo Serena', 413)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Enterizo Largo Essencial</span>
+        </div>
+        <span class="card-badge-cat">Enterizo Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Enterizo Largo Essencial</div>
+        <div class="card-desc">Ajuste al cuello con sujeción segura y acabado sofisticado. Sin costuras, comodidad y movimiento natural. Push up increíble.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">413</span></div>
+          <button class="btn-add" onclick="addToCart('Enterizo Largo Essencial', 413)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Enterizo Largo Primavera</span>
+        </div>
+        <span class="card-badge-cat">Enterizo Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Enterizo Largo Primavera</div>
+        <div class="card-desc">Detalles lineales modernos, ajuste al cuello, sin costuras. Push up con horma increíble para el glúteo.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">413</span></div>
+          <button class="btn-add" onclick="addToCart('Enterizo Largo Primavera', 413)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Enterizo Largo Waffle</span>
+        </div>
+        <span class="card-badge-cat">Enterizo Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Enterizo Largo Waffle</div>
+        <div class="card-desc">Textura tipo waffle que se adapta al cuerpo. Tirantes finos regulables. Comodidad y estilo en una sola prenda.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">413</span></div>
+          <button class="btn-add" onclick="addToCart('Enterizo Largo Waffle', 413)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Enterizo Largo Navy</span>
+        </div>
+        <span class="card-badge-cat">Enterizo Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Enterizo Largo Navy</div>
+        <div class="card-desc">Push up, cuello alto, manga larga con abertura para pulgar y zíper frontal. Silueta sofisticada y versátil.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">433</span></div>
+          <button class="btn-add" onclick="addToCart('Enterizo Largo Navy', 433)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Enterizo Largo Coffee</span>
+        </div>
+        <span class="card-badge-cat">Enterizo Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Enterizo Largo Coffee</div>
+        <div class="card-desc">Sin push up, cuello alto, manga larga con abertura para pulgar y zíper frontal. Elegancia limpia y funcional.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">433</span></div>
+          <button class="btn-add" onclick="addToCart('Enterizo Largo Coffee', 433)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ SETS LARGOS ═══ -->
+<div class="cat-section" id="sec-set-largo" data-cat="set-largo">
+  <div class="section-label">
+    <div class="script-sm">Sección</div>
+    <div class="badge">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+    </div>
+    <div class="line"></div>
+    <div class="cat-name">Sets Largos</div>
+  </div>
+  <div class="products">
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Set Largo Atenea</span>
+        </div>
+        <span class="card-badge-cat">Set Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Set Largo Atenea</div>
+        <div class="card-desc">Enterizo largo con manga larga, push up y espalda descubierta. Look moderno y versátil para entrenamiento.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">433</span></div>
+          <button class="btn-add" onclick="addToCart('Set Largo Atenea', 433)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Set Largo Balance</span>
+        </div>
+        <span class="card-badge-cat">Set Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Set Largo Balance</div>
+        <div class="card-desc">Top esqueleto y leggings con push up. Buccos laterales y en el pecho que estilizan y le dan un toque único.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">413</span></div>
+          <button class="btn-add" onclick="addToCart('Set Largo Balance', 413)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Set Largo Vibes</span>
+        </div>
+        <span class="card-badge-cat">Set Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Set Largo Vibes</div>
+        <div class="card-desc">Top esqueleto y leggings acanalados con push up. Transpirabilidad mejorada y ajuste ergonómico moderno.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">413</span></div>
+          <button class="btn-add" onclick="addToCart('Set Largo Vibes', 413)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Set Largo Vibrante</span>
+        </div>
+        <span class="card-badge-cat">Set Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Set Largo Vibrante</div>
+        <div class="card-desc">Leggings con top de tirantes finos. Contrastes de color en contornos que elevan la silueta de manera sofisticada.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">413</span></div>
+          <button class="btn-add" onclick="addToCart('Set Largo Vibrante', 413)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Set Largo Fit</span>
+        </div>
+        <span class="card-badge-cat">Set Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Set Largo Fit</div>
+        <div class="card-desc">Top manga larga con detalle en el puño y leggings acanalados seamless. Escote cuadrado que estiliza la parte superior.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">433</span></div>
+          <button class="btn-add" onclick="addToCart('Set Largo Fit', 433)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Set Largo Atenea Corto</span>
+        </div>
+        <span class="card-badge-cat">Set Largo</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Set Largo Atenea II</div>
+        <div class="card-desc">Top manga corta y leggings push up. Buccos laterales, en espalda y hombros para un outfit deportivo o casual único.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">413</span></div>
+          <button class="btn-add" onclick="addToCart('Set Largo Atenea II', 413)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+          <span>Set Largo Elegance</span>
+        </div>
+        <span class="card-badge-cat">Set Largo · Premium</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Set Largo Elegance</div>
+        <div class="card-desc">Chaqueta con abertura para pulgar y pantalón bota campana de tiro alto. Banda texturizada en relieve que moldea sin incomodar.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única — tallas 6 a 10</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">557</span></div>
+          <button class="btn-add" onclick="addToCart('Set Largo Elegance', 557)">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ MEDIAS ═══ -->
+<div class="cat-section" id="sec-medias" data-cat="medias">
+  <div class="section-label">
+    <div class="script-sm">Sección</div>
+    <div class="badge">
+      <svg viewBox="0 0 24 24"><path d="M7 3v12l5 6 5-6V3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="line"></div>
+    <div class="cat-name">Medias</div>
+  </div>
+  <div class="single-product">
+    <div class="card visible" style="flex-direction:row">
+      <div class="card-img" style="width:180px;flex-shrink:0;aspect-ratio:unset;min-height:200px">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 3v12l5 6 5-6V3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Calentadoras</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-badge-cat" style="position:relative;top:auto;left:auto;width:fit-content">Medias</span>
+        <div class="card-name">Calentadoras Classic</div>
+        <div class="card-desc">Diseño ancho para comodidad y libertad de movimiento. Material de alta calidad con secado rápido y mayor durabilidad.</div>
+        <div class="card-meta">
+          <div class="card-size">Tallaje: <strong>Talla única</strong></div>
+        </div>
+        <div class="card-footer">
+          <div class="price-tag"><span class="price-currency">Q</span><span class="price-amount">85</span></div>
+          <button class="btn-add" onclick="addToCart('Calentadoras Classic', 85)">Agregar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INFO COMPRA -->
+<section class="info-section" id="info">
+  <h2>Información de Compra</h2>
+  <div class="info-grid">
+    <div class="info-box">
+      <h3>Costo de Envío</h3>
+      <p>Depende de tu ciudad.<br>Enviamos a <strong>toda Guatemala</strong>.</p>
+    </div>
+    <div class="info-box">
+      <h3>Políticas</h3>
+      <p>No realizamos devoluciones ni reembolsos. Todas las prendas son inspeccionadas antes del envío. Garantía por defectos de fabricación reportados en los primeros 5 días.</p>
+    </div>
+    <div class="info-box">
+      <h3>Métodos de Pago</h3>
+      <ul>
+        <li>Transferencia bancaria <em>(3% descuento)</em></li>
+        <li>Efectivo — compras presenciales <em>(3% descuento)</em></li>
+        <li>Tarjeta débito o crédito</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps?q=Paseo+Cayal%C3%A1+Edificio+I1+Local+209&ll=14.6109923,-90.4838816&z=16&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Ubicación CEFIT — Paseo Cayalá">
+    </iframe>
+    <div class="map-overlay-card">
+      <div class="map-title">Showroom CEFIT</div>
+      <div class="map-addr">📍 Paseo Cayalá, Edificio I1, Local 209<br>Dentro de Pilates Goals, mismo nivel del restaurante Dragon</div>
+      <a class="map-link" href="https://maps.app.goo.gl/Rv7GR1geYZwdesMS7" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+        Abrir en Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-bar">
+  <div class="script">Compra en línea</div>
+  <p>📍 Paseo Cayalá, Edificio I1, Local 209<br>Dentro de Pilates Goals · mismo nivel del restaurante Dragon</p>
+  <div class="contact-links">
+    <a href="https://wa.me/50230306317" class="contact-link" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+      WhatsApp · +502 3030 6317
+    </a>
+    <a href="https://instagram.com/cefit.active" class="contact-link" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      @cefit.active
+    </a>
+    <a href="https://tiktok.com/@cefit.active" class="contact-link" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z"/></svg>
+      TikTok · cefit.active
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">C3FIT</div>
+  <div class="foot-tag">Welcome to your Strongest Era</div>
+  <p class="foot-legal">© 2025 C3FIT · Collection 01: Eterna · Guatemala</p>
+</footer>
+
+<!-- CART FAB -->
+<button class="cart-fab" id="cartFab" aria-label="Ver carrito">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+  <span class="cart-count" id="cartFabCount">0</span>
+</button>
+
+<!-- CART OVERLAY + PANEL -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h2>Tu Carrito</h2>
+    <button class="cart-close" id="cartCloseBtn" aria-label="Cerrar carrito">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <!-- filled by JS -->
+  </div>
+
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-totals">
+      <span class="label">Total</span>
+      <span class="amount"><span class="cur">Q</span><span id="cartTotal">0</span></span>
+    </div>
+    <p class="cart-note">El pedido se envía por WhatsApp para confirmar disponibilidad, talla, color y método de pago.</p>
+    <button class="btn-checkout" id="checkoutBtn" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+      Confirmar pedido por WhatsApp
+    </button>
+    <button class="btn-clear" id="clearCartBtn">Vaciar carrito</button>
+  </div>
+</aside>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✦ Agregado — escríbenos por WhatsApp</div>
+
+
+<script>
+  // NAV scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobileMenu');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    mob.classList.toggle('open');
+  });
+  function closeMobile() {
+    ham.classList.remove('open');
+    mob.classList.remove('open');
+  }
+
+  // Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const catSections = document.querySelectorAll('.cat-section');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      catSections.forEach(sec => {
+        if (cat === 'all' || sec.dataset.cat === cat) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Scroll reveal for cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+  // ── CART STATE ──────────────────────────────────────
+  let cart = []; // { name, price, qty }
+
+  function addToCart(name, price) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ name, price, qty: 1 });
+    }
+    renderCart();
+    showToast(`✦ ${name} agregado al carrito`);
+    pulseCartIcons();
+  }
+
+  function changeQty(name, delta) {
+    const item = cart.find(i => i.name === name);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      cart = cart.filter(i => i.name !== name);
+    }
+    renderCart();
+  }
+
+  function removeItem(name) {
+    cart = cart.filter(i => i.name !== name);
+    renderCart();
+  }
+
+  function clearCart() {
+    cart = [];
+    renderCart();
+  }
+
+  function cartCount() {
+    return cart.reduce((sum, i) => sum + i.qty, 0);
+  }
+
+  function cartTotal() {
+    return cart.reduce((sum, i) => sum + i.qty * i.price, 0);
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cartItems');
+    const count = cartCount();
+    const total = cartTotal();
+
+    // badges
+    ['cartFabCount'].forEach(id => {
+      const el = document.getElementById(id);
+      el.textContent = count;
+      el.classList.toggle('show', count > 0);
+    });
+    ['navCartBadge', 'navCartBadgeMobile'].forEach(id => {
+      const el = document.getElementById(id);
+      el.textContent = count;
+      el.classList.toggle('show', count > 0);
+    });
+
+    document.getElementById('cartTotal').textContent = total;
+    document.getElementById('checkoutBtn').disabled = cart.length === 0;
+
+    if (cart.length === 0) {
+      container.innerHTML = `
+        <div class="cart-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <div class="script">Tu carrito está vacío</div>
+          <p>Explora la colección y agrega tus prendas favoritas para armar tu pedido.</p>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/></svg>
+        </div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">Q${item.price} c/u</div>
+          <div class="cart-item-controls">
+            <button class="qty-btn" onclick="changeQty('${item.name.replace(/'/g, "\\'")}', -1)" aria-label="Quitar uno">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.name.replace(/'/g, "\\'")}', 1)" aria-label="Agregar uno">+</button>
+            <button class="cart-item-remove" onclick="removeItem('${item.name.replace(/'/g, "\\'")}')">Quitar</button>
+          </div>
+        </div>
+        <div class="cart-item-subtotal">Q${item.qty * item.price}</div>
+      </div>
+    `).join('');
+  }
+
+  function pulseCartIcons() {
+    const fab = document.getElementById('cartFab');
+    fab.style.transform = 'scale(1.15)';
+    setTimeout(() => fab.style.transform = '', 200);
+  }
+
+  function checkoutWhatsApp() {
+    if (cart.length === 0) return;
+    let msg = 'Hola! Quiero hacer este pedido de C3FIT 🛍️\n\n';
+    cart.forEach(item => {
+      msg += `• ${item.name} x${item.qty} — Q${item.qty * item.price}\n`;
+    });
+    msg += `\n*Total: Q${cartTotal()}*\n\n¿Me ayudan a confirmar disponibilidad, talla, color y método de pago? 🙏`;
+    window.open(`https://wa.me/50230306317?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // ── CART PANEL OPEN/CLOSE ───────────────────────────
+  const cartPanel = document.getElementById('cartPanel');
+  const cartOverlay = document.getElementById('cartOverlay');
+
+  function openCart() {
+    cartPanel.classList.add('open');
+    cartOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    cartPanel.classList.remove('open');
+    cartOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('cartFab').addEventListener('click', openCart);
+  document.getElementById('navCartBtn').addEventListener('click', openCart);
+  document.getElementById('navCartBtnMobile').addEventListener('click', openCart);
+  document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+  document.getElementById('cartOverlay').addEventListener('click', closeCart);
+  document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+  document.getElementById('checkoutBtn').addEventListener('click', checkoutWhatsApp);
+
+  // ── TOAST ────────────────────────────────────────────
+  let toastTimer;
+  function showToast(text) {
+    const toast = document.getElementById('toast');
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  renderCart();
+</script>
+</body>
+</html>
